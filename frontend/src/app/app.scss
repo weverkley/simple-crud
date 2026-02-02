@@ -1,0 +1,9 @@
+.hide-desktop {
+  display: inline-flex;
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none;
+  }
+}

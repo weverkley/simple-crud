@@ -1,0 +1,35 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="sidenav.toggle()" class="hide-desktop" aria-label="Abrir menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>Biblioteca</span>
+</mat-toolbar>
+
+<mat-sidenav-container>
+  <mat-sidenav
+    #sidenav
+    [mode]="(isHandset$ | async) ? 'over' : 'side'"
+    [opened]="(isHandset$ | async) ? false : true"
+  >
+    <mat-nav-list>
+      <a mat-list-item routerLink="/books" routerLinkActive="active" (click)="sidenav.close()">
+        <mat-icon>menu_book</mat-icon>
+        <span>Livros</span>
+      </a>
+      <a mat-list-item routerLink="/authors" routerLinkActive="active" (click)="sidenav.close()">
+        <mat-icon>person</mat-icon>
+        <span>Autores</span>
+      </a>
+      <a mat-list-item routerLink="/genres" routerLinkActive="active" (click)="sidenav.close()">
+        <mat-icon>category</mat-icon>
+        <span>Generos</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <div class="mat-body-1" style="padding: 16px;">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
